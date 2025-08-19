@@ -35,3 +35,16 @@
 3. 規律與瓶頸徵兆
    * RPS 平頂 (~38 RPS) 與 Latency 持續增加 → 系統瓶頸已出現。
    * 大約在 20 VUs 之後，WordPress + WooCommerce 的效能就達到極限。
+
+***
+
+### 優化
+
+1. 應用層
+   * 使用 Page Cache 或是 Object Cache。
+2. 資料庫層
+   * 分析首頁查詢 SQL，避免不必要的 `JOIN` 或 `SELECT *`。
+   * 在高讀取量的表上加索引
+3. 基礎設施層
+   * 調整 PHP-FPM worker 數量，避免高併發時排隊過久。
+   * 增加 CPU / RAM 配置。
