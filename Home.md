@@ -21,6 +21,13 @@
 
 * **目標**：模擬實際購物流程（首頁 → 商品 → 加入購物車 → 結帳頁），觀察多頁請求下的效能
 * **流量設計**：同上
+
+---
+## 測試結果
+
+* [Ramp‐up 首頁壓力測試報告](https://github.com/charlieAJC/wordpress-test/wiki/Ramp%E2%80%90up-%E9%A6%96%E9%A0%81%E5%A3%93%E5%8A%9B%E6%B8%AC%E8%A9%A6%E5%A0%B1%E5%91%8A)
+* [模擬購物流程壓力測試報告](https://github.com/charlieAJC/wordpress-test/wiki/%E6%A8%A1%E6%93%AC%E8%B3%BC%E7%89%A9%E6%B5%81%E7%A8%8B%E5%A3%93%E5%8A%9B%E6%B8%AC%E8%A9%A6%E5%A0%B1%E5%91%8A)
+
 ---
 ## 優化
 1. 應用層
