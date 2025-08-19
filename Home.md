@@ -3,7 +3,7 @@
 * **主機環境**：MacBook Pro M1 / 16GB RAM
 * **容器架構**：Docker (nginx + php-fpm + MariaDB + WordPress)
 * **WordPress**：6.8.2
-* **WooCommerce**：10.1.0（已啟用 HPOS）
+* **WooCommerce**：10.1.0（已啟用 High-Performance Order Storage）
 * **測試工具**：Grafana k6
 
 ---
