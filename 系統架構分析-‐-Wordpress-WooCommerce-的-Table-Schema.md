@@ -30,3 +30,18 @@
    * 優點：
       * 延續 WordPress 既有的架構，商品、文章、頁面、媒體都統一存放在 `wp_posts`，降低學習成本
       * 可以使用 WordPress 核心的查詢 API（`WP_Query`）
+
+* 訂單資料表設計 (HPOS)
+   * 優點：
+      * HPOS 拆分結構後，比舊架構快（舊版訂單放在 `wp_posts` + `wp_postmeta`）
+      * 訂單相關效能大幅提升（[WooCommerce 官方](https://woocommerce.com/posts/platform-update-high-performance-order-storage-for-woocommerce/#section-1)聲稱訂單建立最多可達 5.x 倍、結帳最多可達 1.5x 倍，訂單查詢最多可達 40x 倍）
+   * 缺點：
+      * 資料表 `wp_woocommerce_order_itemmeta` 還是採 key-value 形式，可能降低相關的查詢效率
+
+* 購物車資訊
+   * 資料表 `wp_woocommerce_sessions` 用於儲存購物車資訊（欄位 `session_value` 存著序列化的 PHP 陣列，內含 `customer`, `cart`, `shipping`, `chosen_payment_method` 等）
+   * 優點：
+      * 可以支援「未登入訪客」購物
+   * 缺點：
+      * 序列化的字串無法用 SQL 直接查詢或報表分析
+      * 如果大量訪客同時購物，session table 容易膨脹，影響效能
